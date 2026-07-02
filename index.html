@@ -299,9 +299,20 @@ flowchart TD
 
     S6b --> S6c["🏛 研究生院领取表决票"]
 
-    S6c --> S7["🎓 正式答辩<br/>答辩委员会组织"]
+    S6c --> S7a["🎓 正式答辩开始<br/>导师介绍答辩委员会组成<br/>及申请人个人情况"]
 
-    S7 --> S8["📄 定稿论文<br/>根据答辩意见修改"]
+    S7a --> S7b["📊 答辩秘书介绍盲审情况<br/>公布各专家评分<br/>一次通过则列明三位专家分数"]
+
+    S7b --> Q3{"盲审通过次数？"}
+    Q3 -->|"一次通过"| S7c
+    Q3 -->|"两次及以上通过"| S7b2["⚠️ 答辩秘书特别提醒<br/>该生经历多次盲审才通过<br/>请评委对论文内容多关注<br/>多提修改意见"]
+    S7b2 --> S7c
+
+    S7c["🎤 答辩人陈述与问答<br/>论文汇报 · 专家提问 · 答辩人回答"]
+
+    S7c --> S7d["📋 答辩委员会评议与表决<br/>闭门讨论 · 投票表决 · 形成决议"]
+
+    S7d --> S8["📄 定稿论文<br/>根据答辩意见修改"]
 
     S8 --> S9["🏆 申请学位<br/>提交归档材料"]
 
@@ -314,10 +325,16 @@ flowchart TD
     style S5b   fill:#FFCDD2,stroke:#E57373
     style S4b   fill:#FFCDD2,stroke:#E57373
     style S5e   fill:#FFCDD2,stroke:#E57373
-    style S7    fill:#E8F5E9,stroke:#66BB6A
+    style S7b2  fill:#FFCDD2,stroke:#E57373
+    style S7a   fill:#E8F5E9,stroke:#66BB6A
+    style S7c   fill:#E8F5E9,stroke:#66BB6A
+    style S7d   fill:#E8F5E9,stroke:#66BB6A
+    style S7b   fill:#E3F2FD,stroke:#42A5F5
+    style S8    fill:#E8F5E9,stroke:#66BB6A
     style S9    fill:#E8F5E9,stroke:#66BB6A
     style Q1    fill:#FFF9C4,stroke:#FDD835
     style Q2    fill:#FFF9C4,stroke:#FDD835
+    style Q3    fill:#FFF9C4,stroke:#FDD835
             </pre>
         </div>
     </div>
@@ -438,8 +455,15 @@ flowchart TD
                 </div>
                 <div class="step-detail">
                     <ul>
-                        <li>持盖章的答辩申请书和表决票参加答辩</li>
-                        <li>答辩委员会组织进行</li>
+                        <li><b>（1）导师介绍：</b>导师介绍答辩委员会组成人员，随后介绍申请人的个人基本情况、学习经历、科研成果等</li>
+                        <li><b>（2）答辩秘书介绍盲审情况：</b>答辩秘书宣读该生博士论文盲审结果
+                            <ul>
+                                <li>若<b>一次盲审通过</b>：逐一公布三位评审专家的评分和评审意见</li>
+                                <li>若<b>两次及以上才通过</b>：说明历次盲审情况（首次未通过的分数及原因，二次送审后的分数），并提醒答辩委员对该论文内容多加关注，多提修改意见</li>
+                            </ul>
+                        </li>
+                        <li><b>（3）答辩人陈述与问答：</b>申请人进行论文汇报，答辩委员会专家提问，申请人作答</li>
+                        <li><b>（4）答辩委员会评议与表决：</b>闭门讨论，无记名投票表决，形成答辩决议</li>
                     </ul>
                 </div>
             </div>
