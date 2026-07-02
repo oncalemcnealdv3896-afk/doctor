@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>博士研究生学位答辩流程</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@11.4.0/dist/mermaid.min.js"></script>
+    <style>
+        :root {
+            --bg: #f5f7fa;
+            --card-bg: #ffffff;
+            --text: #2c3e50;
+            --border: #e0e6ed;
+            --accent: #1a73e8;
+            --timeline-line: #d0d7de;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+                         "Microsoft YaHei", "Helvetica Neue", sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            padding: 24px;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        .header {
+            text-align: center;
+            padding: 40px 20px 32px;
+            background: linear-gradient(135deg, #1a3a5c 0%, #2d6aa0 100%);
+            color: #fff;
+            border-radius: 16px;
+            margin-bottom: 28px;
+        }
+        .header h1 { font-size: 28px; margin-bottom: 8px; letter-spacing: 1px; }
+        .header p  { font-size: 14px; opacity: 0.85; }
+
+        /* ===== Tabs ===== */
+        .tabs {
+            display: flex;
+            gap: 4px;
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 5px;
+            margin-bottom: 24px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+            border: 1px solid var(--border);
+        }
+        .tabs button {
+            flex: 1;
+            padding: 12px 20px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 600;
+            color: #666;
+            border-radius: 8px;
+            transition: all 0.2s;
+        }
+        .tabs button.active {
+            background: var(--accent);
+            color: #fff;
+            box-shadow: 0 2px 8px rgba(26,115,232,0.3);
+        }
+        .tabs button:hover:not(.active) {
+            background: #eef3fa;
+            color: #333;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 28px 32px;
+            margin-bottom: 24px;
+            border: 1px solid var(--border);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+        }
+        .card h2 {
+            font-size: 20px;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Info grid */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 16px;
+        }
+        .info-box {
+            background: #f0f4ff;
+            border-radius: 10px;
+            padding: 18px;
+            text-align: center;
+            border: 1px solid #d4e0ff;
+        }
+        .info-box .label { font-size: 13px; color: #666; margin-bottom: 4px; }
+        .info-box .value { font-size: 22px; font-weight: 800; color: #1a3a5c; }
+
+        /* ===== Timeline ===== */
+        .timeline { position: relative; padding-left: 36px; }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 13px; top: 8px; bottom: 8px;
+            width: 2px;
+            background: var(--timeline-line);
+        }
+        .timeline-item {
+            position: relative;
+            margin-bottom: 22px;
+            padding: 20px 24px;
+            background: #f9fafb;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            transition: transform 0.15s, box-shadow 0.15s;
+        }
+        .timeline-item:hover {
+            transform: translateX(4px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -29px; top: 26px;
+            width: 12px; height: 12px;
+            border-radius: 50%;
+            background: var(--accent);
+            border: 3px solid #fff;
+            box-shadow: 0 0 0 2px var(--accent);
+        }
+        .timeline-item .step-num {
+            display: inline-block;
+            width: 28px; height: 28px;
+            line-height: 28px;
+            text-align: center;
+            border-radius: 50%;
+            background: var(--accent);
+            color: #fff;
+            font-size: 13px;
+            font-weight: 700;
+            margin-right: 10px;
+            flex-shrink: 0;
+        }
+        .timeline-item .step-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+        .timeline-item .step-title {
+            font-weight: 700;
+            font-size: 17px;
+            color: #1a3a5c;
+        }
+
+        .timeline-item .step-detail {
+            font-size: 14px;
+            color: #555;
+            padding-left: 38px;
+        }
+        .timeline-item .step-detail ul {
+            margin: 4px 0 0 16px;
+        }
+        .timeline-item .step-detail li {
+            margin-bottom: 3px;
+        }
+
+        .warn {
+            background: #fff8e1;
+            border: 1px solid #ffe082;
+            border-radius: 10px;
+            padding: 14px 20px;
+            margin-top: 12px;
+            margin-left: 38px;
+            font-size: 14px;
+        }
+        .warn strong { color: #e65100; }
+
+        /* Mermaid — 放大流程图 */
+        .mermaid-wrapper {
+            overflow-x: auto;
+            padding: 16px 0;
+            display: flex;
+            justify-content: center;
+        }
+        .mermaid-wrapper .mermaid {
+            min-width: 900px;
+            font-size: 15px;
+        }
+        .mermaid-wrapper .mermaid svg {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .footer {
+            text-align: center;
+            color: #999;
+            font-size: 13px;
+            padding: 20px 0 40px;
+        }
+
+        @media print {
+            body { background: #fff; padding: 0; }
+            .tabs { display: none; }
+            .tab-content { display: block !important; }
+            .card { break-inside: avoid; box-shadow: none; }
+        }
+        @media (max-width: 600px) {
+            body { padding: 12px; }
+            .card { padding: 16px; }
+            .header { padding: 24px 16px; }
+            .header h1 { font-size: 22px; }
+            .tabs button { font-size: 13px; padding: 10px 8px; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <!-- ===== HEADER ===== -->
+    <div class="header">
+        <h1>🎓 博士研究生学位答辩流程</h1>
+        <p>适用于拟申请授予学位的博士研究生</p>
+    </div>
+
+    <!-- ===== 关键指标 ===== -->
+    <div class="info-grid">
+        <div class="info-box">
+            <div class="label">🔍 论文查重上限</div>
+            <div class="value">&lt; 20%</div>
+        </div>
+        <div class="info-box">
+            <div class="label">🔄 查重修改机会</div>
+            <div class="value">仅 1 次</div>
+        </div>
+        <div class="info-box">
+            <div class="label">⏳ 盲审不通过等待期</div>
+            <div class="value">3-6 个月</div>
+        </div>
+        <div class="info-box">
+            <div class="label">📝 签字盖章方式</div>
+            <div class="value">全部线下</div>
+        </div>
+    </div>
+
+    <!-- ===== TABS ===== -->
+    <div class="tabs" style="margin-top: 24px;">
+        <button id="btn-flowchart" class="active" onclick="switchTab('flowchart')">📊 流程图</button>
+        <button id="btn-timeline" onclick="switchTab('timeline')">📋 详细步骤</button>
+    </div>
+
+    <!-- ============ TAB 1: 流程图 ============ -->
+    <div id="tab-flowchart" class="tab-content card">
+        <h2>📊 学位答辩流程图</h2>
+        <div class="mermaid-wrapper">
+            <pre class="mermaid">
+%%{init: {'theme': 'default', 'flowchart': {'nodeSpacing': 55, 'rankSpacing': 70, 'padding': 22}}}%%
+flowchart TD
+    START(["🚀 博士研究生毕业答辩"])
+
+    START --> S1["📚 完成培养环节<br/>成绩单显示全部完成 · 科研成果达标"]
+
+    S1 --> S1b["🖥 导师端科研系统<br/>完成科研成果申报"]
+
+    S1b --> S2["🎤 预答辩<br/>模拟答辩 · 检验论文质量"]
+
+    S2 --> S3["📝 答辩资格申请<br/>研究生系统-毕业模块填写<br/>⚠ 签字盖章均为线下"]
+
+    S3 --> S4["🔍 论文格式检查 and 查重<br/>查重率需低于 20%"]
+
+    S4 --> Q1{"查重是否通过？"}
+    Q1 -->|"✅ 通过"| S5
+    Q1 -->|"❌ 不通过"| S4b["📝 修改后重新检测<br/>⚠ 仅 1 次修改机会"]
+    S4b --> Q1
+
+    S5["📤 送盲审 — 论文匿名评审<br/>系统提交 Word + PDF<br/>文件名: 论文题目#学号"]
+
+    S5 --> S5b["⚠ 盲审格式要求<br/>隐去作者及导师信息<br/>致谢仅写「致谢」其余留空<br/>不附简历和成果列表"]
+
+    S5b --> S5d["📨 研究生院学位办接收<br/>论文不经学院 · 结果系统同步"]
+
+    S5d --> Q2{"盲审结果？"}
+    Q2 -->|"✅ 通过"| S6
+    Q2 -->|"❌ 不同意答辩"| S5e["⏳ 修改论文<br/>规定等待期后二次送审"]
+    S5e --> S5
+
+    S6["📋 答辩申请<br/>系统下载答辩申请书<br/>学生+导师手写签字"]
+
+    S6 --> S6b["🏫 学院办公室审核盖章"]
+
+    S6b --> S6c["🏛 研究生院领取表决票"]
+
+    S6c --> S7["🎓 正式答辩<br/>答辩委员会组织"]
+
+    S7 --> S8["📄 定稿论文<br/>根据答辩意见修改"]
+
+    S8 --> S9["🏆 申请学位<br/>提交归档材料"]
+
+    S9 --> END(["✅ 学位授予完成"])
+
+    style START fill:#4CAF50,stroke:#388E3C,color:#fff
+    style END   fill:#4CAF50,stroke:#388E3C,color:#fff
+    style S2    fill:#FFF3E0,stroke:#FFB74D
+    style S5    fill:#FFE0B2,stroke:#FF9800
+    style S5b   fill:#FFCDD2,stroke:#E57373
+    style S4b   fill:#FFCDD2,stroke:#E57373
+    style S5e   fill:#FFCDD2,stroke:#E57373
+    style S7    fill:#E8F5E9,stroke:#66BB6A
+    style S9    fill:#E8F5E9,stroke:#66BB6A
+    style Q1    fill:#FFF9C4,stroke:#FDD835
+    style Q2    fill:#FFF9C4,stroke:#FDD835
+            </pre>
+        </div>
+    </div>
+
+    <!-- ============ TAB 2: 详细步骤 ============ -->
+    <div id="tab-timeline" class="tab-content card" style="display:none;">
+        <h2>📋 详细操作步骤</h2>
+        <div class="timeline">
+
+            <!-- 第1步 -->
+            <div class="timeline-item">
+                <div class="step-header">
+                    <span class="step-num">1</span>
+                    <span class="step-title">完成培养环节</span>
+                </div>
+                <div class="step-detail">
+                    <ul>
+                        <li>核对成绩单，确认所有培养计划课程已通过</li>
+                        <li>科研成果对照《管理汇编》达标</li>
+                        <li>导师在导师端科研系统中完成成果申报</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 第2步 -->
+            <div class="timeline-item">
+                <div class="step-header">
+                    <span class="step-num">2</span>
+                    <span class="step-title">预答辩</span>
+                </div>
+                <div class="step-detail">
+                    <ul>
+                        <li>模拟正式答辩，检验论文质量和答辩准备</li>
+                        <li>通过后方可在系统毕业模块进行操作</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 第3步 -->
+            <div class="timeline-item">
+                <div class="step-header">
+                    <span class="step-num">3</span>
+                    <span class="step-title">答辩资格申请</span>
+                </div>
+                <div class="step-detail">
+                    <ul>
+                        <li>登录研究生系统 → 毕业模块</li>
+                        <li>填写答辩资格申请表（含科研成果项）</li>
+                        <li>所有导师签字、各层级盖章 <b>均为线下进行</b>，系统不提供在线签章</li>
+                        <li>科研成果需导师在导师端系统先行申报，否则无法提交</li>
+                    </ul>
+                </div>
+                <div class="warn">
+                    <strong>⚠ 注意：</strong>系统主要用于流程推进和信息填报，<b>不提供在线签章功能</b>。请提前规划跑签时间，避免因签字盖章延误影响后续流程。
+                </div>
+            </div>
+
+            <!-- 第4步 -->
+            <div class="timeline-item">
+                <div class="step-header">
+                    <span class="step-num">4</span>
+                    <span class="step-title">论文格式检查 & 学术不端检测（查重）</span>
+                </div>
+                <div class="step-detail">
+                    <ul>
+                        <li>论文须按《学位论文撰写格式要求》及模板制作</li>
+                        <li>查重率必须 <b>低于 20%</b></li>
+                        <li>不合格者仅 <b>1 次</b> 修改重检机会</li>
+                        <li>查重合格后系统自动进入盲审环节</li>
+                    </ul>
+                </div>
+                <div class="warn">
+                    <strong>⚠ 注意：</strong>查重不通过，学院将通知导师及本人，务必认真对待初稿质量。
+                </div>
+            </div>
+
+            <!-- 第5步 -->
+            <div class="timeline-item">
+                <div class="step-header">
+                    <span class="step-num">5</span>
+                    <span class="step-title">送盲审（论文匿名评审）</span>
+                </div>
+                <div class="step-detail">
+                    <ul>
+                        <li><b>电子版提交：</b>研究生系统上传 Word + PDF</li>
+                        <li><b>文件命名：</b><code>论文题目#学号</code></li>
+                        <li><b>盲审格式：</b>隐去作者及导师信息，致谢仅写"致谢"二字，不附简历和成果列表</li>
+                        <li>博士论文直送研究生院学位办，不经学院</li>
+                        <li>盲审结果在系统端同步</li>
+                    </ul>
+                </div>
+                <div class="warn">
+                    <strong>⚠ 注意：</strong>如有"不同意答辩"意见 → 修改论文 → 规定等待期后二次送审 → 不得申请异议处理。
+                </div>
+            </div>
+
+            <!-- 第6步 -->
+            <div class="timeline-item">
+                <div class="step-header">
+                    <span class="step-num">6</span>
+                    <span class="step-title">答辩申请</span>
+                </div>
+                <div class="step-detail">
+                    <ul>
+                        <li>盲审通过后在系统申请答辩</li>
+                        <li>下载《答辩申请书》，学生及导师<b>手写签字</b></li>
+                        <li>先到<b>学院办公室</b>审核盖章</li>
+                        <li>再到<b>研究生院</b>领取答辩表决票</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 第7步 -->
+            <div class="timeline-item">
+                <div class="step-header">
+                    <span class="step-num">7</span>
+                    <span class="step-title">正式答辩</span>
+                </div>
+                <div class="step-detail">
+                    <ul>
+                        <li>持盖章的答辩申请书和表决票参加答辩</li>
+                        <li>答辩委员会组织进行</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 第8步 -->
+            <div class="timeline-item">
+                <div class="step-header">
+                    <span class="step-num">8</span>
+                    <span class="step-title">定稿论文 & 申请学位</span>
+                </div>
+                <div class="step-detail">
+                    <ul>
+                        <li>根据答辩委员会意见修改论文并定稿</li>
+                        <li>提交全部归档材料</li>
+                        <li>完成学位申请，等待学位授予</li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="footer">参考：能源学院研究生毕业环节说明</div>
+
+</div>
+
+<script>
+    mermaid.initialize({
+        startOnLoad: true,
+        theme: 'default',
+        flowchart: {
+            useMaxWidth: true,
+            htmlLabels: true,
+            curve: 'basis',
+        },
+    });
+
+    function switchTab(name) {
+        document.querySelectorAll('.tab-content').forEach(function(el) { el.style.display = 'none'; });
+        document.querySelectorAll('.tabs button').forEach(function(el) { el.classList.remove('active'); });
+
+        document.getElementById('tab-' + name).style.display = 'block';
+        document.getElementById('btn-' + name).classList.add('active');
+    }
+</script>
+
+</body>
+</html>
